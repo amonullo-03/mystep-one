@@ -50,6 +50,11 @@ def print_stats(people):
     else:
         print("Нет данных для статистики")
 
+def save_people(people):
+    people_lst = [f"{p['name']};{p['age']}\n" for p in people]
+    with open("people.txt", "w", encoding="utf-8") as f:
+        f.writelines(people_lst)
+
 def add_one_person(people):
     print(f"Введите данные пользователя номер {len(people)+1}.")
     people.append(ask_person())
@@ -90,11 +95,6 @@ def update_person(people):
             print("Изменение отменено.")
     else:
         print("Нет данных для изменения")
-
-def save_people(people):
-    people_lst = [f"{p['name']};{p['age']}\n" for p in people]
-    with open("people.txt", "w", encoding="utf-8") as f:
-        f.writelines(people_lst)
 
 def load_people():
     people = []
