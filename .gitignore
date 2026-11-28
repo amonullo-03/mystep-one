@@ -1,6 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-*/people.txt
+people.txt
 codewars/
 docs/
