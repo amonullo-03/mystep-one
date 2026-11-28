@@ -1,0 +1,132 @@
+def save_people(people):
+    people_lst = [f"{p['name']};{p['age']}\n" for p in people]
+    with open("people.txt", "w", encoding="utf-8") as f:
+        f.writelines(people_lst)
+
+def load_people():
+    people = []
+    try:
+        with open("people.txt", "r", encoding="utf-8") as f:
+            lines = f.readlines()
+    except FileNotFoundError:
+        return people
+    for line in lines:
+        if not line.strip():
+            continue
+        name, age = line.strip().split(";")
+        people.append({"name": name, "age": int(age)})
+    return people
+
+def ask_name(prompt):
+    while True:
+        name = input(f"{prompt}: ").strip()
+        if name.replace(" ", "").replace("-", "").isalpha():
+            return name.title()
+        else:
+            print("Имя не может быть пустым и может содержать только буквы, пробел и дефис, попробуйте снова")
+
+def ask_int(prompt, min_value, max_value):
+    while True:
+        prompt_num = input(f"{prompt}: ").strip()
+        try:
+            num = int(prompt_num)
+        except ValueError:
+            print("Нужно ввести целое число, попробуйте снова")
+            continue
+        if min_value <= num <= max_value:
+            return num
+        print(f"Число должно быть от {min_value} до {max_value} (включительно).")
+
+def ask_person():
+    name = ask_name("Введите имя")
+    age = ask_int("Введите возраст", 1, 120)
+    return {"name": name, "age": age}
+
+def print_people(people):
+    if people:
+        for i, p in enumerate(people, 1):
+            print(f"{i}. {p['name']}, {p['age']} лет.")
+    else:
+        print("Нет данных для отображения")
+
+def print_stats(people):
+    if people:
+        ages = [p['age'] for p in people]
+        print(f"Средний возраст: {sum(ages) / len(ages):.1f}")
+        oldest = max(people, key=lambda p: p['age'])
+        print(f"Старший: {oldest['name']}, {oldest['age']} лет")
+    else:
+        print("Нет данных для статистики")
+
+def add_one_person(people):
+    print(f"Введите данные пользователя номер {len(people)+1}.")
+    people.append(ask_person())
+    save_people(people)
+
+def delete_person(people):
+    if people:
+        print_people(people)
+        index = ask_int("Введите номер человека для удаления", 1, len(people))
+        print(f"Вы выбрали: {people[index - 1]['name']}, {people[index - 1]['age']} лет.")
+        print("Вы уверены, что хотите удалить этого человека?\n1. Да \n2. Нет")
+        confirm = ask_int("Введите номер действия", 1, 2)
+        if confirm == 1:
+            del_user = people.pop(index - 1)
+            print(f"Удален: {del_user['name']}, {del_user['age']} лет.")
+            save_people(people)
+        else:
+            print("Удаление отменено.")
+    else:
+        print("Нет данных для удаления")
+
+def update_person(people):
+    if people:
+        print_people(people)
+        index = ask_int("Введите номер человека для изменения", 1, len(people))
+        print(f"Вы выбрали: {people[index - 1]['name']}, {people[index - 1]['age']} лет.")
+        print("Вы уверены, что хотите изменить данные этого человека?\n1. Да \n2. Нет")
+        confirm = ask_int("Введите номер действия", 1, 2)
+        if confirm == 1:
+            new_person = ask_person()
+            people[index - 1] = new_person
+            print(f"Изменен: {index}. {new_person['name']}, {new_person['age']} лет.")
+            save_people(people)
+        else:
+            print("Изменение отменено.")
+    else:
+        print("Нет данных для изменения")
+
+menu_titles = {
+    1: "Показать список",
+    2: "Добавить человека",
+    3: "Изменить человека",
+    4: "Удалить человека",
+    5: "Статистика (средний и старший)",
+    6: "Выход"
+}
+
+menu_functions = {
+    1: print_people,
+    2: add_one_person,
+    3: update_person,
+    4: delete_person,
+    5: print_stats
+}
+
+menu_text = "Меню:\n" + "\n".join(f"{k}. {v}" for k, v in menu_titles.items())
+
+def main():
+    people = load_people()
+    while True:
+        print("\n\n" + menu_text)
+        choice = ask_int("\nВыберите пункт", 1, len(menu_titles))
+        if choice in menu_functions:
+            menu_functions[choice](people)
+        elif choice == len(menu_titles):
+            print("Выход из программы.")
+            break
+
+try:
+    main()
+except KeyboardInterrupt:
+    print("\nПрограмма завершена пользователем.")

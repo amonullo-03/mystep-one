@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+base/people.txt
+codewars/
+docs/
