@@ -1,13 +1,5 @@
-class Person:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+from person import Person
 
-    def __str__(self):
-        return f"{self.name}, {self.age} лет"
-
-    def is_adult(self):
-        return self.age >= 18
 
 def validate_name(name):
     if name.replace(" ", "").replace("-", "").isalpha():
@@ -62,7 +54,7 @@ def print_stats(people):
         print("Нет данных для статистики")
 
 def save_people(people):
-    people_lst = [f"{p.name};{p.age}\n" for p in people]
+    people_lst = [p.to_line() for p in people]
     with open("people.txt", "w", encoding="utf-8") as f:
         f.writelines(people_lst)
 
