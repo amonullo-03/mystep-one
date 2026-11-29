@@ -1,3 +1,14 @@
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"{self.name}, {self.age} лет"
+
+    def is_adult(self):
+        return self.age >= 18
+
 def validate_name(name):
     if name.replace(" ", "").replace("-", "").isalpha():
         return name
@@ -32,26 +43,26 @@ def ask_int(prompt, min_value, max_value):
 def ask_person():
     name = ask_name("Введите имя")
     age = ask_int("Введите возраст", 1, 120)
-    return {"name": name, "age": age}
+    return Person(name=name, age=age)
 
 def print_people(people):
     if people:
         for i, p in enumerate(people, 1):
-            print(f"{i}. {p['name']}, {p['age']} лет.")
+            print(f"{i}. {p}")
     else:
         print("Нет данных для отображения")
 
 def print_stats(people):
     if people:
-        ages = [p['age'] for p in people]
+        ages = [p.age for p in people]
         print(f"Средний возраст: {sum(ages) / len(ages):.1f}")
-        oldest = max(people, key=lambda p: p['age'])
-        print(f"Старший: {oldest['name']}, {oldest['age']} лет")
+        oldest = max(people, key=lambda p: p.age)
+        print(f"Старший: {oldest}")
     else:
         print("Нет данных для статистики")
 
 def save_people(people):
-    people_lst = [f"{p['name']};{p['age']}\n" for p in people]
+    people_lst = [f"{p.name};{p.age}\n" for p in people]
     with open("people.txt", "w", encoding="utf-8") as f:
         f.writelines(people_lst)
 
@@ -69,11 +80,11 @@ def delete_person(people):
     if people:
         print_people(people)
         index = ask_int("Введите номер человека для удаления", 1, len(people))
-        print(f"Вы выбрали: {people[index - 1]['name']}, {people[index - 1]['age']} лет.")
+        print(f"Вы выбрали: {people[index - 1]}")
         prompt = "Вы уверены, что хотите удалить этого человека?\n1. Да \n2. Нет"
         if confirm(prompt):
             del_user = people.pop(index - 1)
-            print(f"Удален: {del_user['name']}, {del_user['age']} лет.")
+            print(f"Удален: {del_user}")
             save_people(people)
         else:
             print("Удаление отменено.")
@@ -84,12 +95,12 @@ def update_person(people):
     if people:
         print_people(people)
         index = ask_int("Введите номер человека для изменения", 1, len(people))
-        print(f"Вы выбрали: {people[index - 1]['name']}, {people[index - 1]['age']} лет.")
+        print(f"Вы выбрали: {people[index - 1]}")
         prompt = "Вы уверены, что хотите изменить данные этого человека?\n1. Да \n2. Нет"
         if confirm(prompt):
             new_person = ask_person()
             people[index - 1] = new_person
-            print(f"Изменен: {index}. {new_person['name']}, {new_person['age']} лет.")
+            print(f"Изменен: {index}. {new_person}")
             save_people(people)
         else:
             print("Изменение отменено.")
@@ -117,7 +128,7 @@ def load_people():
         except ValueError as ve:
             print(f"Строка {i} пропущена: {ve}")
             continue
-        people.append({"name": name, "age": age})
+        people.append(Person(name=name, age=age))
     return people
 
 menu_titles = {
