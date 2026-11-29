@@ -1,8 +1,15 @@
 from person import Person
 
+MIN_NAME_LEN = 2
+MAX_NAME_LEN = 50
 
 def validate_name(name):
-    if name.replace(" ", "").replace("-", "").isalpha():
+    name = name.replace(" ", "").replace("-", "")
+    if name.isalpha():
+        if len(name) < MIN_NAME_LEN:
+            raise ValueError(f"Имя не может быть короче {MIN_NAME_LEN} символов")
+        if len(name) > MAX_NAME_LEN:
+            raise ValueError(f"Имя не может быть длиннее {MAX_NAME_LEN} символов")
         return name
     raise ValueError("Имя не может быть пустым и может содержать только буквы, пробел и дефис")
 
@@ -153,7 +160,8 @@ def main():
             print("Выход из программы.")
             break
 
-try:
-    main()
-except KeyboardInterrupt:
-    print("\nПрограмма завершена пользователем.")
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nПрограмма завершена пользователем.")
