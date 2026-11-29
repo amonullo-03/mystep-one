@@ -4,13 +4,12 @@ MIN_NAME_LEN = 2
 MAX_NAME_LEN = 50
 
 def validate_name(name):
-    name = name.replace(" ", "").replace("-", "")
-    if name.isalpha():
-        if len(name) < MIN_NAME_LEN:
+    if name.replace(" ", "").replace("-", "").isalpha():
+        if len(name.strip()) < MIN_NAME_LEN:
             raise ValueError(f"Имя не может быть короче {MIN_NAME_LEN} символов")
-        if len(name) > MAX_NAME_LEN:
+        if len(name.strip()) > MAX_NAME_LEN:
             raise ValueError(f"Имя не может быть длиннее {MAX_NAME_LEN} символов")
-        return name
+        return name.strip()
     raise ValueError("Имя не может быть пустым и может содержать только буквы, пробел и дефис")
 
 def validate_int(num_str, min_value, max_value):
