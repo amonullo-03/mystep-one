@@ -4,12 +4,13 @@ MIN_NAME_LEN = 2
 MAX_NAME_LEN = 50
 
 def validate_name(name):
-    if name.replace(" ", "").replace("-", "").isalpha():
-        if len(name.strip()) < MIN_NAME_LEN:
+    test_name = name.replace("-", "").strip()
+    if test_name.replace(" ", "").isalpha():
+        if len(test_name) < MIN_NAME_LEN:
             raise ValueError(f"Имя не может быть короче {MIN_NAME_LEN} символов")
-        if len(name.strip()) > MAX_NAME_LEN:
+        if len(test_name) > MAX_NAME_LEN:
             raise ValueError(f"Имя не может быть длиннее {MAX_NAME_LEN} символов")
-        return name.strip()
+        return name.strip().title()
     raise ValueError("Имя не может быть пустым и может содержать только буквы, пробел и дефис")
 
 def validate_int(num_str, min_value, max_value):
@@ -26,7 +27,7 @@ def ask_name(prompt):
         name = input(f"{prompt}: ").strip()
         try:
             name = validate_name(name)
-            return name.title()
+            return name
         except ValueError as ve:
             print(f"{ve}, попробуйте снова.")
 
