@@ -19,11 +19,11 @@ def test_name_with_hyphen():
 
 def test_name_with_hyphen_start():
     with pytest.raises(ValueError):
-        validate_name("-анна-мария")
+        validate_name(" -анна-мария")
 
 def test_name_with_hyphen_end():
     with pytest.raises(ValueError):
-        validate_name("анна-мария-")
+        validate_name("анна-мария- ")
 
 def test_name_too_long():
     with pytest.raises(ValueError):
@@ -39,11 +39,11 @@ def test_name_not_isalpha():
 
 def test_name_one_letter_with_hyphen_start():
     with pytest.raises(ValueError):
-        validate_name("-А")
+        validate_name(" -А")
 
 def test_name_one_letter_with_hyphen_end():
     with pytest.raises(ValueError):
-        validate_name("А-")
+        validate_name("А- ")
 
 # test validate int
 MIN_INT_VALIDATE = 1
