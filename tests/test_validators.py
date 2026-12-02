@@ -8,8 +8,7 @@ def test_validate_name():
     assert validate_name("Анна") == "Анна"
     assert validate_name("Ли") == "Ли"
     assert validate_name("ян ли") == "Ян Ли"
-    assert validate_name('a' * 49) == f"A{'a' * 49}"
-    assert validate_name("A-") == "A-"
+    assert validate_name('а' * 50) == f"А{'а' * 49}"
 
 def test_name_too_short():
     with pytest.raises(ValueError):
@@ -17,6 +16,14 @@ def test_name_too_short():
 
 def test_name_with_hyphen():
     assert validate_name("анна-мария") == "Анна-Мария"
+
+def test_name_with_hyphen_start():
+    with pytest.raises(ValueError):
+        validate_name("-анна-мария")
+
+def test_name_with_hyphen_end():
+    with pytest.raises(ValueError):
+        validate_name("анна-мария-")
 
 def test_name_too_long():
     with pytest.raises(ValueError):
@@ -30,6 +37,13 @@ def test_name_not_isalpha():
     with pytest.raises(ValueError):
         validate_name("Анна1")
 
+def test_name_one_letter_with_hyphen_start():
+    with pytest.raises(ValueError):
+        validate_name("-А")
+
+def test_name_one_letter_with_hyphen_end():
+    with pytest.raises(ValueError):
+        validate_name("А-")
 
 # test validate int
 MIN_INT_VALIDATE = 1
