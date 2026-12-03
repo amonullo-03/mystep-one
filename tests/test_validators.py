@@ -5,10 +5,13 @@ from main import validate_int, validate_name
 
 # test validate name
 def test_validate_name():
+    assert validate_name(" Анна ") == "Анна"
     assert validate_name("Анна") == "Анна"
     assert validate_name("Ли") == "Ли"
     assert validate_name("ян ли") == "Ян Ли"
     assert validate_name('а' * 50) == f"А{'а' * 49}"
+    assert validate_name('а' + ' ' + 'а') == "А А"
+    assert validate_name('а' * 25 + " " + 'Б' + 'б' * 24) == 'А' + 'а' * 24 + ' ' + 'Б' + 'б' * 24
 
 def test_name_too_short():
     with pytest.raises(ValueError):
@@ -37,13 +40,25 @@ def test_name_not_isalpha():
     with pytest.raises(ValueError):
         validate_name("Анна1")
 
-def test_name_one_letter_with_hyphen_start():
+def test_name_hyphen_start_after_strip():
     with pytest.raises(ValueError):
-        validate_name(" -А")
+        validate_name(" -Ан")
 
-def test_name_one_letter_with_hyphen_end():
+def test_name_hyphen_end_before_strip():
     with pytest.raises(ValueError):
-        validate_name("А- ")
+        validate_name("Ан- ")
+
+def test_name_with_two_hyphen():
+    with pytest.raises(ValueError):
+        validate_name("Анна--Мария")
+
+def test_name_space_before_hyphen():
+    with pytest.raises(ValueError):
+        validate_name("Анна -Мария")
+
+def test_name_space_after_hyphen():
+    with pytest.raises(ValueError):
+        validate_name("Анна- Мария")
 
 # test validate int
 MIN_INT_VALIDATE = 1

@@ -2,6 +2,7 @@ from person import Person
 
 MIN_NAME_LEN = 2
 MAX_NAME_LEN = 50
+FORBIDDEN_CHARACTERS_IN_NAMES = "- ", " -", "--"
 
 def validate_name(name):
     name = name.strip()
@@ -13,6 +14,9 @@ def validate_name(name):
             raise ValueError(f"Имя не может быть длиннее {MAX_NAME_LEN} символов")
         if name.startswith("-") or name.endswith("-"):
             raise ValueError("Имя не может содержать символ дефис(-) по краям")
+        for bad_part in FORBIDDEN_CHARACTERS_IN_NAMES:
+            if bad_part in name:
+                raise ValueError("Дефис не может стоять рядом с пробелом или другим дефисом")
         return name.title()
     raise ValueError("Имя не может быть пустым и может содержать только буквы, пробел и дефис")
 
