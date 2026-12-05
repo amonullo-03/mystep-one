@@ -1,6 +1,7 @@
 import pytest
 
-from main import validate_int, validate_name
+from main import load_people, save_people, validate_int, validate_name
+from person import Person
 
 
 # test validate name
@@ -60,7 +61,6 @@ def test_name_invalid(value):
     with pytest.raises(ValueError):
         validate_name(value)
 
-
 # test validate int
 MIN_INT_VALIDATE = 1
 MAX_INT_VALIDATE = 120
@@ -73,3 +73,16 @@ def test_int_valid(test_val, expected):
 def test_int_invalid(value):
     with pytest.raises(ValueError):
         validate_int(value, MIN_INT_VALIDATE, MAX_INT_VALIDATE)
+
+# test save_people / load_people
+def test_save_and_load(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    people = [Person("Анна", 25), Person("Ян Ли", 30), Person("Анна-Мария", 27)]
+    save_people(people)
+    loaded = load_people()
+    assert [(p.name, p.age) for p in loaded] == [(p.name, p.age) for p in people]
+
+def test_load_no_file(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    loaded = load_people()
+    assert loaded == []
